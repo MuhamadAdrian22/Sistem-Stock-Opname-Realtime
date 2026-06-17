@@ -1,0 +1,308 @@
+/* --- 1. ROOT VARIABLES (Dakara Maroon Premium) --- */
+:root {
+    --maroon: #800000;
+    --maroon-dark: #4a0000;
+    --gold: #D4AF37;
+    --gold-soft: #fdfaf0;
+    --dark-slate: #1e293b;
+    --body-bg: #f8fafc; 
+    --white: #ffffff;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --success: #16a34a;
+    --danger: #ef4444;
+    --border: #e2e8f0;
+}
+
+/* --- 2. BASE RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--body-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+}
+
+/* --- 3. SIDEBAR LAYOUT --- */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: var(--maroon-dark);
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-brand {
+    text-align: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 25px;
+}
+
+.sidebar-brand h1 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #e2e8f0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-link i {
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+}
+
+.nav-link.active {
+    background-color: var(--maroon);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* --- 4. MAIN CONTENT AREA --- */
+.main {
+    flex: 1;
+    margin-left: 260px;
+    padding: 40px;
+    min-height: 100vh;
+}
+
+/* --- 5. DASHBOARD STATS GRID --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover { transform: translateY(-5px); }
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.stat-info h3 {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--maroon);
+    line-height: 1;
+}
+
+.text-danger { color: var(--danger) !important; }
+
+/* --- 6. CANVAS AREA --- */
+.canvas {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.header h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--maroon-dark);
+}
+
+/* --- 7. FILTER UI --- */
+.filter-card {
+    background: var(--gold-soft);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.filter-group {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-box label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--maroon);
+    text-transform: uppercase;
+}
+
+.input-box input, .input-box select {
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-box input:focus, .input-box select:focus {
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 4px rgba(128, 0, 0, 0.08);
+}
+
+/* --- 8. TABLE STYLES --- */
+.report-table-wrapper { width: 100%; overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+
+th {
+    background-color: #fafafa;
+    padding: 18px 15px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--border);
+}
+
+td {
+    padding: 18px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+tr:hover { background-color: var(--gold-soft); }
+
+.status-pill {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--border);
+    color: var(--text-muted);
+}
+
+/* --- 9. BUTTONS --- */
+.btn-primary {
+    background: var(--maroon);
+    color: var(--white);
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: var(--maroon-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(128, 0, 0, 0.2);
+}
+
+.btn-view {
+    color: var(--text-muted);
+    font-size: 18px;
+    transition: 0.2s;
+    text-decoration: none;
+}
+
+.btn-view:hover { color: var(--maroon); }
+
+.btn-filter {
+    background: var(--maroon);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+/* --- 10. PRINT (PDF) --- */
+@media print {
+    .sidebar, .no-print, .filter-card, .btn-primary, form { display: none !important; }
+    .main { margin-left: 0 !important; padding: 0 !important; }
+    .canvas { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    table { border: 1px solid #000; }
+    th, td { border: 1px solid #000; color: black !important; padding: 10px !important; }
+}
+
+/* --- 11. RESPONSIVE --- */
+@media (max-width: 1024px) {
+    .sidebar { width: 80px; padding: 20px 10px; }
+    .sidebar-brand h1, .nav-link span { display: none; }
+    .main { margin-left: 80px; }
+}
